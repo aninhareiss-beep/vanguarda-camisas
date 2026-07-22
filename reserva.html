@@ -96,16 +96,19 @@ CONFIRMAR RESERVA
 
 import { db } from "./firebase.js";
 
-import { collection, addDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { 
+    collection, 
+    addDoc, 
+    getDocs, 
+    query, 
+    where 
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 
 
 const generoEscolhido = localStorage.getItem("genero");
-
 const numeroEscolhido = localStorage.getItem("numero");
-
 const modeloEscolhido = localStorage.getItem("modelo");
-
 const tamanhoEscolhido = localStorage.getItem("tamanho");
 
 
@@ -130,15 +133,39 @@ event.preventDefault();
 
 const inputs = document.querySelectorAll("input");
 
-
-
 const nome = inputs[0].value;
-
 const nomeCamisa = inputs[1].value;
-
 const contato = inputs[2].value;
 
 
+
+
+// verifica se o número já existe
+
+const verificaNumero = await getDocs(
+    query(
+        collection(db, "reservas"),
+        where("genero", "==", generoEscolhido),
+        where("numero", "==", Number(numeroEscolhido))
+    )
+);
+
+
+
+if(!verificaNumero.empty){
+
+    alert("Esse número já foi reservado. Escolha outro.");
+
+    window.location.href = generoEscolhido + ".html";
+
+    return;
+
+}
+
+
+
+
+// salva a reserva
 
 await addDoc(collection(db, "reservas"), {
 
@@ -172,8 +199,3 @@ window.location.href = "confirmacao.html";
 
 
 </script>
-
-
-</body>
-
-</html>
