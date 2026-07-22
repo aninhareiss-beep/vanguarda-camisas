@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vanguarda | Reserva Enviada</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="confirmacao.css">
+
+</head>
+
+<body>
+
+<main class="pagina">
+
+<h1>VANGUARDA</h1>
+
+<div class="check">✓</div>
+
+<h2>RESERVA ENVIADA!</h2>
+
+<p class="texto">
+Sua solicitação foi enviada com sucesso.
+</p>
+
+<div class="resumo">
+
+<p id="genero"></p>
+
+<p>
+NÚMERO <span id="numero"></span>
+</p>
+
+<p>
+<span id="modelo"></span> • <span id="tamanho"></span>
+</p>
+
+</div>
+
+<p class="mensagem">
+A equipe Vanguarda entrará em contato após a confirmação do pagamento.
+</p>
+
+<a href="index.html" class="botao">
+VOLTAR AO INÍCIO
+</a>
+
+</main>
+
+<script>
+
+document.getElementById("genero").textContent =
+localStorage.getItem("genero").toUpperCase();
+
+document.getElementById("numero").textContent =
+localStorage.getItem("numero").padStart(2,"0");
+
+document.getElementById("modelo").textContent =
+localStorage.getItem("modelo").toUpperCase();
+
+document.getElementById("tamanho").textContent =
+localStorage.getItem("tamanho").toUpperCase();
+
+</script>
+
+</body>
+
+</html>

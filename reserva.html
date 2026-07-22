@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vanguarda | Reserva</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="reserva.css">
+
+</head>
+
+
+<body>
+
+
+<main class="pagina">
+
+
+<h1>VANGUARDA</h1>
+
+
+<div class="escolha">
+
+    <span id="genero"></span>
+
+    <span>
+        NÚMERO <b id="numero"></b>
+    </span>
+
+</div>
+
+<div class="escolha">
+    <span id="modelo"></span>
+
+    <span>
+        TAMANHO <b id="tamanho"></b>
+    </span>
+</div>
+
+
+
+<form onsubmit="confirmarReserva(event)">
+
+
+<input
+type="text"
+placeholder="NOME DA PESSOA"
+required>
+
+
+
+<input
+type="text"
+placeholder="NOME DA CAMISA"
+required>
+
+
+
+<input
+type="tel"
+placeholder="NÚMERO DE CONTATO"
+required>
+
+
+
+<label class="arquivo">
+
+ANEXAR COMPROVANTE DE PAGAMENTO
+
+<input
+type="file"
+accept="image/*,.pdf"
+required>
+
+</label>
+
+
+
+<button type="submit">
+
+CONFIRMAR RESERVA
+
+</button>
+
+
+</form>
+
+
+</main>
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import { collection, addDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+
+
+const generoEscolhido = localStorage.getItem("genero");
+
+const numeroEscolhido = localStorage.getItem("numero");
+
+const modeloEscolhido = localStorage.getItem("modelo");
+
+const tamanhoEscolhido = localStorage.getItem("tamanho");
+
+
+
+document.getElementById("genero").innerHTML =
+generoEscolhido.toUpperCase();
+
+
+
+document.getElementById("numero").innerHTML =
+numeroEscolhido.toString().padStart(2,"0");
+
+
+
+
+
+window.confirmarReserva = async function(event){
+
+event.preventDefault();
+
+
+
+const inputs = document.querySelectorAll("input");
+
+
+
+const nome = inputs[0].value;
+
+const nomeCamisa = inputs[1].value;
+
+const contato = inputs[2].value;
+
+
+
+await addDoc(collection(db, "reservas"), {
+
+    nome: nome,
+
+    nomeCamisa: nomeCamisa,
+
+    contato: contato,
+
+    genero: generoEscolhido,
+
+    numero: Number(numeroEscolhido),
+
+    modelo: modeloEscolhido,
+
+    tamanho: tamanhoEscolhido,
+
+    status: "pendente",
+
+    data: new Date()
+
+});
+
+
+
+window.location.href = "confirmacao.html";
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
